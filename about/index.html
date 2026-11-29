@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>About · Siddharth Anand, Purdue University</title>
-<meta name="description" content="About Siddharth Anand: M.S. student in Aeronautics and Astronautics at Purdue University. Research, education, experience, projects, honors and skills.">
+<meta name="description" content="About Siddharth Anand: M.S. student in Aeronautics and Astronautics at Purdue University. Research, education, experience, projects, talks, honors and skills.">
 <link rel="canonical" href="https://siddharth2511.github.io/about/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Siddharth Anand">
@@ -248,6 +248,7 @@ body{margin:0}
 .about h2{font-size:clamp(26px,3.4vw,34px);line-height:1.12;letter-spacing:-.022em;font-weight:700;margin:0 0 18px}
 .about .interests{font-size:16px;color:var(--muted);margin:0 0 14px}
 .about .more{font-size:16px;margin:0;white-space:normal}
+.about .more + .more{margin-top:6px}
 .about .timeline .when{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .about .timeline h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .about .timeline h3 a:hover{color:var(--accent)}
@@ -288,7 +289,7 @@ body{margin:0}
       <a class="btn ghost" href="https://orcid.org/0009-0004-1143-8240" target="_blank" rel="noopener">ORCID</a>
     </p>
     <nav class="jump" aria-label="On this page">
-      <a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#honors">Honors</a><a href="#skills">Skills</a>
+      <a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#talks">Talks</a><a href="#honors">Honors</a><a href="#skills">Skills</a>
     </nav>
   </header>
 
@@ -297,6 +298,7 @@ body{margin:0}
     <p class="lead">My current work is calibrating networks of phone cameras from the flight log of the drone they track: where each camera is, which way it points, and which flights teach the most. A paper on the offline work is in preparation; online estimation with PTZ cameras comes next.</p>
     <p class="interests">Interests: perception-driven autonomy · state estimation · UAV systems · simulation-based robotics</p>
     <p class="more"><a href="/#research">The research, with figures, is on the home page</a></p>
+    <p class="more"><a href="/explain-in-5/">The five-minute version, on one slide</a></p>
   </section>
 
   <section id="education" aria-labelledby="h-education">
@@ -330,6 +332,13 @@ body{margin:0}
     </ol>
   </section>
 
+  <section id="talks" aria-labelledby="h-talks">
+    <h2 id="h-talks">Talks</h2>
+    <ol class="timeline plain">
+      <li><span class="when">Nov 2026</span><div><h3><a href="/explain-in-5/">Let the Drone Teach the Cameras</a></h3><p>Explain in 5, the five-minute research talk competition for graduate students in Aeronautics and Astronautics at Purdue. One slide, for an audience outside the field.</p></div></li>
+    </ol>
+  </section>
+
   <section id="honors" aria-labelledby="h-honors">
     <h2 id="h-honors">Honors</h2>
     <ol class="timeline plain">
@@ -357,7 +366,7 @@ body{margin:0}
     <a href="https://orcid.org/0009-0004-1143-8240" target="_blank" rel="noopener" aria-label="ORCID"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.297 3.872-3.722 0-2.016-1.284-3.722-3.834-3.722h-2.335z"/></svg></a>
     <a href="https://github.com/Siddharth2511" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
   </div>
-  <div>© 2026 Siddharth Anand · Last updated 23 October 2026</div>
+  <div>© 2026 Siddharth Anand · Last updated 29 November 2026</div>
 </footer>
 <script>
 /* Cursor: a 12 px dot on the pointer and a 2 px line that trails behind it for about half a second, as on dschool.stanford.edu.
