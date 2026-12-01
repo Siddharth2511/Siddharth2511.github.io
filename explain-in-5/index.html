@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Let the Drone Teach the Cameras · Siddharth Anand, Purdue University</title>
-<meta name="description" content="The slide from Siddharth Anand’s five-minute Explain in 5 talk at Purdue, 10 November 2026: calibrating phone cameras from the flight log of the drone they track.">
+<meta name="description" content="The recording and the slide of Siddharth Anand’s five-minute Explain in 5 talk at Purdue, 10 November 2026: calibrating phone cameras from the flight log of the drone they track.">
 <meta name="author" content="Siddharth Anand">
 <link rel="canonical" href="https://siddharth2511.github.io/explain-in-5/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Siddharth Anand">
 <meta property="og:title" content="Let the Drone Teach the Cameras · Explain in 5 talk">
-<meta property="og:description" content="The slide from my five-minute research talk at Purdue: calibrating phone cameras from the flight log of the drone they track.">
+<meta property="og:description" content="The recording and the slide of my five-minute research talk at Purdue: calibrating phone cameras from the flight log of the drone they track.">
 <meta property="og:url" content="https://siddharth2511.github.io/explain-in-5/">
 <meta property="og:image" content="https://siddharth2511.github.io/explain-in-5/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -244,6 +244,9 @@ body{margin:0}
 .talk .kicker{font-size:15px;margin:0 0 12px}
 .talk h1{font-size:clamp(32px,5.2vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:0 0 12px;max-width:none;text-align:left}
 .talk .role{font-size:clamp(17px,2.1vw,21px);line-height:1.4;color:var(--muted);margin:0;max-width:62ch}
+.talk .video{margin:clamp(24px,4vw,40px) 0 0}
+.talk .video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#111;box-shadow:0 12px 32px rgba(0,0,0,.07)}
+.talk .video figcaption{font-size:13px;color:var(--muted);margin-top:10px}
 .talk .slide{margin:clamp(24px,4vw,40px) 0 0}
 .talk .slide a{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fdf8f0;box-shadow:0 12px 32px rgba(0,0,0,.07)}
 .talk .slide img{display:block;width:100%;height:auto}
@@ -284,8 +287,16 @@ body{margin:0}
   <header>
     <p class="kicker">Talk · 10 November 2026</p>
     <h1>Let the Drone Teach the Cameras</h1>
-    <p class="role">My slide for Explain in 5, the five-minute research talk competition for graduate students in Aeronautics and Astronautics at Purdue.</p>
+    <p class="role">My talk and slide for Explain in 5, the five-minute research talk competition for graduate students in Aeronautics and Astronautics at Purdue.</p>
   </header>
+
+  <figure class="video">
+    <video controls preload="metadata" playsinline poster="talk-poster.jpg" width="1920" height="1080" aria-label="Recording of the talk Let the Drone Teach the Cameras, five minutes">
+      <source src="Siddharth_Anand_Explain_in_5_talk.mp4" type="video/mp4">
+      <a href="Siddharth_Anand_Explain_in_5_talk.mp4">The recording of the talk (MP4, 94 MB)</a>
+    </video>
+    <figcaption>The talk, recorded from the audience. Five minutes. The slide on the screen is the one below.</figcaption>
+  </figure>
 
   <figure class="slide">
     <a href="slide-2400.jpg"><img src="slide-1200.jpg" srcset="slide-1200.jpg 1200w, slide-2400.jpg 2400w" sizes="(max-width:1040px) calc(100vw - 32px), 1008px" width="2400" height="1378" alt="The slide for the talk, titled Let the Drone Teach the Cameras. Four hand-drawn panels: where are the phones, does it matter where on Earth, how do the phones find out, and does it work. The text of the slide is further down this page. Opens full size." decoding="async"></a>
@@ -319,7 +330,7 @@ body{margin:0}
     <a href="https://orcid.org/0009-0004-1143-8240" target="_blank" rel="noopener" aria-label="ORCID"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 3.872-2.297 3.872-3.722 0-2.016-1.284-3.722-3.834-3.722h-2.335z"/></svg></a>
     <a href="https://github.com/Siddharth2511" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
   </div>
-  <div>© 2026 Siddharth Anand · Last updated 29 November 2026</div>
+  <div>© 2026 Siddharth Anand · Last updated 1 December 2026</div>
 </footer>
 <script>
 /* Cursor: a 12 px dot on the pointer and a 2 px line that trails behind it for about half a second, as on dschool.stanford.edu.
