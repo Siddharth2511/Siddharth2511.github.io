@@ -266,6 +266,11 @@ body{margin:0}
 .talk .video{margin:clamp(24px,4vw,40px) 0 0}
 .talk .video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#111;box-shadow:0 12px 32px rgba(0,0,0,.07)}
 .talk .video figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.talk .video{position:relative}
+.talk .sound{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:980px;background:var(--btn);color:var(--btn-fg);font:500 15px/1 var(--font);cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.talk .sound[hidden]{display:none}
+.talk .sound:hover{filter:brightness(1.08)}
+.talk .sound svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .talk .slide{margin:clamp(24px,4vw,40px) 0 0}
 .talk .slide a{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fdf8f0;box-shadow:0 12px 32px rgba(0,0,0,.07)}
 .talk .slide img{display:block;width:100%;height:auto}
@@ -316,6 +321,7 @@ body{margin:0}
       <source src="Siddharth_Anand_Explain_in_5_talk.mp4" type="video/mp4">
       <a href="Siddharth_Anand_Explain_in_5_talk.mp4">The recording of the talk (MP4, 94 MB)</a>
     </video>
+    <button class="sound" id="talk-sound" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Play with sound</button>
     <figcaption>The talk, recorded from the audience. Five minutes. The slide on the screen is the one below.</figcaption>
   </figure>
 
@@ -353,6 +359,35 @@ body{margin:0}
   </div>
   <div>© 2026 Siddharth Anand · Last updated 1 December 2026</div>
 </footer>
+<script>
+/* "Watch the talk" on the home page opens this page as .../explain-in-5/#play: the recording then starts by itself.
+   A browser starts sound without a click on this page only in some cases (Chrome and Edge do after a click on a link of the same site).
+   Where it refuses, the recording starts silent and the "Play with sound" button starts it again from the beginning, with sound.
+   Opened in any other way (a link from the CV, the About page, a reload) the page waits for the visitor, as before. */
+(function () {
+  "use strict";
+  var v = document.querySelector(".talk .video video"), b = document.getElementById("talk-sound");
+  if (!v || !b || typeof v.play !== "function" || location.hash !== "#play") return;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}     /* a reload or a copied address does not start it again */
+  b.addEventListener("click", function () { v.muted = false; b.hidden = true; try { v.currentTime = 0; } catch (e) {} v.play(); });
+  v.addEventListener("volumechange", function () { if (!v.muted) b.hidden = true; });
+  function start() {
+    var p; try { p = v.play(); } catch (e) { return; }
+    if (!p || typeof p.then !== "function") return;
+    p.then(null, function (err) {
+      if (!err || err.name !== "NotAllowedError") return;                                         /* only the "no sound without a click" refusal */
+      v.muted = true;
+      var q = v.play();
+      if (q && typeof q.then === "function") q.then(function () { b.hidden = false; }, function () { v.muted = false; });
+    });
+  }
+  if (document.visibilityState !== "hidden") start();
+  else document.addEventListener("visibilitychange", function once() {                            /* opened in a background tab: start when the tab is shown */
+    if (document.visibilityState === "hidden") return;
+    document.removeEventListener("visibilitychange", once); start();
+  });
+})();
+</script>
 <script>
 /* Cursor: a 12 px dot on the pointer and a 2 px line that trails behind it for about half a second, as on dschool.stanford.edu.
    The colour follows the page: the accent blue of the section under the pointer (light blue on the dark panels, the nav and in dark mode, deep blue on light bands).
